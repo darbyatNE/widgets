@@ -8,6 +8,7 @@ Static site for [lee-river.com](https://lee-river.com), built with [Observable F
 | S&P 500 Regression Trend Lines | `/sp500` | `src/sp500.md` |
 | US Deficit Regression Trend Lines | `/deficits` | `src/deficits.md` |
 | TapIt — Reaction Game | `/tapit` | `src/tapit.md` |
+| Near-Boston Rail Loop | `/rail-loop` | `static/rail-loop.html` (standalone HTML; `npm run build` copies `static/` into `dist/`, so `npm run dev` does not serve it) |
 
 Shared code lives in `src/components/`: `regression.js` holds the trend-line fits used by both pages, and `stats.js` holds the significance tests (Newey-West OLS, correlation p-values, Engle-Granger).
 

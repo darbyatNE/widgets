@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-Boston Rail Loop: Father &amp; Son Day-Trip Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.55);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+  --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+  /* Official-inspired transit line accents for schematic map */
+  --line-cr: #80276c;
+  --line-ol: #ed8b00;
+  --line-gl: #00843d;
+  --line-rl: #da291c;
+  --line-car: #5f6368;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+  --line-cr: #c77bb6; --line-ol: #ffa93a; --line-gl: #2ec273; --line-rl: #ff6b61; --line-car: #a1a7ae;
+} }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+  --line-cr: #c77bb6; --line-ol: #ffa93a; --line-gl: #2ec273; --line-rl: #ff6b61; --line-car: #a1a7ae;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+strong, b, .emph { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.23em;
+}
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.lumi-card {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; gap: var(--sp-l);
+}
+@container lumi (max-width: 420px) {
+  .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 14px; }
+}
+.card-title { font-size: 18px; line-height: 24px; font-weight: 470; margin: 0; }
+.card-sub { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); margin: -8px 0 0; }
+
+.callout {
+  width: 100%; margin: 0;
+  background: var(--warning-bg); border-radius: var(--r-well); padding: 14px 16px;
+  font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--warning); }
+
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+  .fact { border-radius: 18px; padding: 12px 14px; }
+  .fact b { font-size: 20px; line-height: 26px; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.leg-dash { width: 14px; height: 0; border-top: 2px dashed var(--line-car); flex-shrink: 0; }
+
+/* Stacked single-bar time breakdown */
+.stack-bar { display: flex; width: 100%; height: 14px; border-radius: var(--r-pill); overflow: hidden; gap: 2px; }
+.stack-seg { height: 100%; }
+
+/* Pure-DOM grouped bars */
+.group-list { display: flex; flex-direction: column; gap: 16px; }
+.group-block { display: flex; flex-direction: column; gap: 6px; }
+.group-label { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--on-surface); }
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar-item { display: flex; flex-direction: column; gap: 3px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 18px; }
+.bar-name { color: var(--on-surface-variant); }
+.bar-val { font-variant-numeric: tabular-nums; font-weight: 540; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); }
+
+/* Timeline */
+.timeline .slot { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 11px 0; }
+.timeline .slot + .slot { border-top: 1px solid var(--on-surface-low); }
+.timeline time { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.slot-title { font-size: 15px; line-height: 21px; font-weight: 540; }
+.slot-desc { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); margin-top: 2px; }
+.pill {
+  display: inline-flex; align-items: center; font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 1px 8px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+  margin-left: 6px; vertical-align: middle;
+}
+.pill--pos { background: var(--positive-bg); color: var(--positive); }
+
+/* Open uncontained right-bleed table */
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; white-space: nowrap; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+
+/* Checklist */
+.check { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.check li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; margin: 0; }
+.check li + li { border-top: 1px solid var(--on-surface-low); }
+.check-box {
+  width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--stroke);
+}
+.check-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.check-title { font-size: 15px; line-height: 20px; font-weight: 540; }
+.check-sub { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+
+svg.lumi-map { display: block; width: 100%; height: auto; max-width: 100%; overflow: visible; }
+.svg-lbl {
+  font-size: 13px; font-weight: 540; fill: var(--on-surface);
+  paint-order: stroke; stroke: var(--surface-bright); stroke-width: 5px; stroke-linejoin: round;
+}
+.svg-sub {
+  font-size: 13px; font-weight: 400; fill: var(--on-surface-variant);
+  paint-order: stroke; stroke: var(--surface-bright); stroke-width: 4px; stroke-linejoin: round;
+}
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 4px; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header>
+    <h1>Near-Boston Rail Loop: Father &amp; Son Day-Trip Guide</h1>
+    <p class="intro">Park once at Haverhill Station ($2/day, code 4235) and explore four north-of-Boston post-grad neighborhoods strictly by MBTA rail, with verified winter 2026–27 times.</p>
+  </header>
+
+  <section aria-label="Trip summary numbers">
+    <div class="facts">
+      <div class="fact"><b>9h 32m</b><span>Total day door to door</span></div>
+      <div class="fact"><b>4h 28m</b><span>Exploring &amp; lunch</span></div>
+      <div class="fact"><b>$2/day</b><span>Haverhill lot 4235</span></div>
+      <div class="fact"><b>$10</b><span>Sat/Sun CR pass</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schematic rail loop &amp; job hubs</h2>
+    <figure class="lumi-card">
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dash"></span>Car (~20–27 min)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--line-cr)"></span>Haverhill CR</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--line-ol)"></span>Orange Line</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--line-gl)"></span>Green Line D</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--line-rl)"></span>Red Line</span>
+      </div>
+      <svg class="lumi-map" viewBox="0 0 460 390" role="img" aria-label="Schematic route map from East Kingston NH to Haverhill Station, Malden Center, Assembly Row, Union Square, Davis Square, North Station, and key job hubs">
+        <!-- Corridor segments -->
+        <!-- Drive: East Kingston NH -> Haverhill Station -->
+        <line x1="280" y1="36" x2="280" y2="88" stroke="var(--line-car)" stroke-width="3" stroke-dasharray="6,5" stroke-linecap="round"/>
+        <!-- Commuter Rail: Haverhill -> Malden Center -> North Station -->
+        <path d="M280 88 L280 162 L280 264" fill="none" stroke="var(--line-cr)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Orange Line: Malden Center -> Assembly Row -> North Station -> Downtown Crossing -->
+        <path d="M276 162 L248 206 L276 264 L276 318" fill="none" stroke="var(--line-ol)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Green Line D: North Station -> Lechmere -> Union Square (branching west) & North Station -> Park St -->
+        <path d="M272 264 L218 250 L168 242" fill="none" stroke="var(--line-gl)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M272 264 L250 314" fill="none" stroke="var(--line-gl)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Red Line: Davis Square -> Kendall/MIT -> Park St -> Downtown Crossing -> Seaport/South Stn -->
+        <path d="M98 200 L164 294 L250 314 L276 318 L342 332" fill="none" stroke="var(--line-rl)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Reverse-commute hint dashed line to Burlington / Rt 128 -->
+        <line x1="98" y1="200" x2="98" y2="112" stroke="var(--on-surface-low)" stroke-width="2" stroke-dasharray="4,4"/>
+
+        <!-- Nodes: Towns / Stations -->
+        <!-- East Kingston, NH -->
+        <circle cx="280" cy="36" r="6" fill="var(--surface-bright)" stroke="var(--line-car)" stroke-width="2.5"/>
+        <text x="294" y="40" class="svg-lbl">East Kingston, NH</text>
+        <text x="294" y="65" class="svg-sub">NH-108 S · 12.7 mi</text>
+
+        <!-- Haverhill Station -->
+        <rect x="273" y="81" width="14" height="14" rx="4" fill="var(--line-cr)" stroke="var(--surface-bright)" stroke-width="2"/>
+        <text x="294" y="92" class="svg-lbl">Haverhill Station</text>
+        <text x="294" y="108" class="svg-sub">Lot 4235 · $2/day</text>
+
+        <!-- Burlington / Route 128 Job Hub -->
+        <rect x="91" y="105" width="14" height="14" rx="3" fill="var(--surface-dim)" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+        <text x="98" y="85" text-anchor="middle" class="svg-lbl">Burlington</text>
+        <text x="98" y="100" text-anchor="middle" class="svg-sub">Route 128 hub</text>
+
+        <!-- Stop 1: Malden Center -->
+        <circle cx="280" cy="162" r="7" fill="var(--surface-bright)" stroke="var(--line-cr)" stroke-width="3"/>
+        <text x="294" y="160" class="svg-lbl">1. Malden Center</text>
+        <text x="294" y="176" class="svg-sub">CR + Orange Line</text>
+
+        <!-- Stop 2: Assembly Row -->
+        <circle cx="248" cy="206" r="7" fill="var(--surface-bright)" stroke="var(--line-ol)" stroke-width="3"/>
+        <text x="234" y="204" text-anchor="end" class="svg-lbl">2. Assembly Row</text>
+        <text x="234" y="220" text-anchor="end" class="svg-sub">I-93 waterfront</text>
+
+        <!-- Stop 3: Union Square -->
+        <circle cx="168" cy="242" r="7" fill="var(--surface-bright)" stroke="var(--line-gl)" stroke-width="3"/>
+        <text x="154" y="246" text-anchor="end" class="svg-lbl">3. Union Square</text>
+        <text x="154" y="262" text-anchor="end" class="svg-sub">Bow Market · D branch</text>
+
+        <!-- Lechmere transfer dot -->
+        <circle cx="218" cy="250" r="4" fill="var(--line-gl)"/>
+        <text x="218" y="274" text-anchor="middle" class="svg-sub">Lechmere</text>
+
+        <!-- Stop 4: Davis Square -->
+        <circle cx="98" cy="200" r="7" fill="var(--surface-bright)" stroke="var(--line-rl)" stroke-width="3"/>
+        <text x="86" y="180" text-anchor="start" class="svg-lbl">4. Davis Sq</text>
+        <text x="24" y="204" text-anchor="start" class="svg-sub">Optional</text>
+
+        <!-- North Station -->
+        <circle cx="280" cy="264" r="7" fill="var(--surface-bright)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <text x="294" y="268" class="svg-lbl">North Station</text>
+        <text x="294" y="284" class="svg-sub">Transfer / CR return</text>
+
+        <!-- Job Hub: Kendall Sq / MIT -->
+        <rect x="157" y="287" width="14" height="14" rx="3" fill="var(--surface-dim)" stroke="var(--line-rl)" stroke-width="1.5"/>
+        <text x="148" y="308" text-anchor="end" class="svg-lbl">Kendall / MIT</text>
+
+        <!-- Job Hub: Park St / Downtown Boston -->
+        <circle cx="250" cy="314" r="5" fill="var(--surface-bright)" stroke="var(--on-surface)" stroke-width="2"/>
+        <circle cx="276" cy="318" r="5" fill="var(--surface-bright)" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="260" y="346" text-anchor="middle" class="svg-lbl">Downtown Boston</text>
+        <text x="260" y="362" text-anchor="middle" class="svg-sub">Park St · DTX</text>
+
+        <!-- Job Hub: Seaport -->
+        <rect x="335" y="325" width="14" height="14" rx="3" fill="var(--surface-dim)" stroke="var(--line-rl)" stroke-width="1.5"/>
+        <text x="356" y="336" class="svg-lbl">Seaport</text>
+        <text x="356" y="352" class="svg-sub">via Silver Line</text>
+      </svg>
+      <figcaption>Schematic diagram (not to scale). Union Square is served by the Green Line <strong>D branch</strong> via Lechmere—not E (which heads to Medford/Tufts).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Day-trip schedule &amp; time split</h2>
+    <figure class="lumi-card">
+      <p class="card-title">Where the 9 hr 32 min day goes</p>
+      <div class="stack-bar" role="img" aria-label="46.9 percent exploring, 40.4 percent rail travel, 9.4 percent driving, 3.3 percent station buffers">
+        <div class="stack-seg" style="width:46.9%; background:var(--positive);"></div>
+        <div class="stack-seg" style="width:40.4%; background:var(--data-1);"></div>
+        <div class="stack-seg" style="width:9.4%; background:var(--data-3);"></div>
+        <div class="stack-seg" style="width:3.3%; background:var(--on-surface-low);"></div>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--positive)"></span>Exploring &amp; lunch: 4h 28m (47%)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-1)"></span>Rail + transfers: 3h 51m (40%)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-3)"></span>Driving: 54m (9%)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--stroke)"></span>Park/wait: 19m (3%)</span>
+      </div>
+      <figcaption>Based on winter Haverhill Line schedule (valid through Apr 3, 2027) and verified live MBTA/Maps durations.</figcaption>
+    </figure>
+
+    <div class="timeline" style="margin-top:16px;">
+      <div class="slot"><time>9:25 AM</time><div><div class="slot-title">Drive to Haverhill Station</div><div class="slot-desc">12.7 mi via NH-108 S (~20–27 min). Park at 1 Washington Ave (PayByPhone <strong>4235</strong>, $2). Allow 5 min to board.</div></div></div>
+      <div class="slot"><time>9:57 AM</time><div><div class="slot-title">Inbound Haverhill Line · Trip 2012</div><div class="slot-desc">56 min direct to Malden Center (early departure stop at 10:53 AM). Zone 7 fare is $11.00 one-way on weekdays.</div></div></div>
+      <div class="slot"><time>10:53 AM</time><div><div class="slot-title">Stop 1: Malden Center <span class="pill">62 min</span></div><div class="slot-desc">Walk downtown Pleasant St and gauge the direct Commuter Rail + Orange Line transfer hub.</div></div></div>
+      <div class="slot"><time>11:55 AM</time><div><div class="slot-title">Orange Line → Assembly</div><div class="slot-desc">9 min total (2 stops southbound + 5 min walk into the waterfront district).</div></div></div>
+      <div class="slot"><time>12:04 PM</time><div><div class="slot-title">Stop 2: Assembly Row <span class="pill">61 min</span></div><div class="slot-desc">Check the Mystic River park, new apartment buildings, and retail plaza right off I-93.</div></div></div>
+      <div class="slot"><time>1:05 PM</time><div><div class="slot-title">Orange → Green Line D → Union Sq</div><div class="slot-desc">30 min loop (Assembly → North Station → transfer → Green D to Union Square + 6 min walk &amp; buffer).</div></div></div>
+      <div class="slot"><time>1:35 PM</time><div><div class="slot-title">Stop 3: Union Square &amp; Bow Market <span class="pill">75 min</span></div><div class="slot-desc">Lunch at <a href="https://www.bowmarketsomerville.com/hours" target="_blank" rel="noopener noreferrer">Bow Market</a> (1 Bow Market Way; open daily from 11 AM, 8 AM Fri–Sat).</div></div></div>
+      <div class="slot"><time>2:50 PM</time><div><div class="slot-title">Green D → Park St → Red Line → Davis</div><div class="slot-desc">40 min total (~18 min D branch to Park St, 1 min transfer, ~13 min Red Line to Davis + buffer).</div></div></div>
+      <div class="slot"><time>3:30 PM</time><div><div class="slot-title">Stop 4: Davis Square (optional) <span class="pill">70 min</span></div><div class="slot-desc">Classic post-grad square, coffee shops, and the Somerville Community Path.</div></div></div>
+      <div class="slot"><time>4:40 PM</time><div><div class="slot-title">Red → Green Line → North Station</div><div class="slot-desc">25 min rail return (Park St transfer) plus 10 min platform wait before the outbound train.</div></div></div>
+      <div class="slot"><time>5:15 PM</time><div><div class="slot-title">Outbound Haverhill Line → Haverhill</div><div class="slot-desc">71 min (arrives 6:26 PM). Sat/Sun runs 5:15 PM; weekday late-afternoon/evening trains run ~45–60 min apart (e.g., 7:30 PM → 8:42 PM).</div></div></div>
+      <div class="slot"><time>6:30 PM</time><div><div class="slot-title">Drive home to East Kingston, NH</div><div class="slot-desc">~20–27 min north via NH-108 N. Home by ~6:57 PM.</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Commutes to major job hubs</h2>
+    <figure class="lumi-card">
+      <p class="card-title">Typical peak commute (minutes, door-to-door)</p>
+      <p class="card-sub">MBTA transit for city hubs; driving for Burlington / Route 128.</p>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-1)"></span>Malden Ctr</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-2)"></span>Assembly Row</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-3)"></span>Union Sq</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-4)"></span>Davis Sq</span>
+      </div>
+      <div class="group-list">
+        <div class="group-block">
+          <div class="group-label">Downtown Boston (DTX) · Transit</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Malden Center (Orange direct)</span><span class="bar-val">16 min</span></div><div class="bar-fill" style="width:43%; background:var(--data-1);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Assembly Row (Orange direct)</span><span class="bar-val">17 min</span></div><div class="bar-fill" style="width:46%; background:var(--data-2);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Union Square (Green D)</span><span class="bar-val">29 min</span></div><div class="bar-fill" style="width:78%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Davis Square (Red direct)</span><span class="bar-val">19 min</span></div><div class="bar-fill" style="width:51%; background:var(--data-4);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Kendall Square / MIT · Transit</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Malden Center (OL → GL D + walk)</span><span class="bar-val">30 min</span></div><div class="bar-fill" style="width:81%; background:var(--data-1);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Assembly Row (Bus 85)</span><span class="bar-val">36 min</span></div><div class="bar-fill" style="width:97%; background:var(--data-2);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Union Square (Bus 87 + walk)</span><span class="bar-val">18 min</span></div><div class="bar-fill" style="width:49%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Davis Square (Red direct)</span><span class="bar-val">19 min</span></div><div class="bar-fill" style="width:51%; background:var(--data-4);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Seaport District · Transit</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Malden Center (OL → Bus 7)</span><span class="bar-val">33 min</span></div><div class="bar-fill" style="width:89%; background:var(--data-1);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Assembly Row (OL → Bus 7)</span><span class="bar-val">34 min</span></div><div class="bar-fill" style="width:92%; background:var(--data-2);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Union Square (Bus 91 → RL → SL3)</span><span class="bar-val">37 min</span></div><div class="bar-fill" style="width:100%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Davis Square (RL → SL2)</span><span class="bar-val">34 min</span></div><div class="bar-fill" style="width:92%; background:var(--data-4);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Burlington / Route 128 · Driving (8:30 AM)</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Malden Center (12.2 mi)</span><span class="bar-val">31 min</span></div><div class="bar-fill" style="width:84%; background:var(--data-1);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Assembly Row (14.0 mi)</span><span class="bar-val">27 min</span></div><div class="bar-fill" style="width:73%; background:var(--data-2);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Union Square (14.6 mi)</span><span class="bar-val">33 min</span></div><div class="bar-fill" style="width:89%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Davis Square (14.5 mi)</span><span class="bar-val">32 min</span></div><div class="bar-fill" style="width:86%; background:var(--data-4);"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Scale max: 37 min. Verified via Google Maps route data (Jan 5, 2027 weekday 8:30 AM departure).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Trips back home to East Kingston, NH</h2>
+    <figure class="lumi-card">
+      <p class="card-title">Door-to-door return time (minutes)</p>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-3)"></span>Car off-peak (I-93 N → I-495 N)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--data-1)"></span>Rail to Haverhill + 27 min drive</span>
+      </div>
+      <div class="group-list">
+        <div class="group-block">
+          <div class="group-label">Malden Center <span class="pill pill--pos">No subway transfer</span></div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Car off-peak (43.8 mi)</span><span class="bar-val">54 min</span></div><div class="bar-fill" style="width:44%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Direct CR 56m + drive 27m</span><span class="bar-val">83 min</span></div><div class="bar-fill" style="width:67%; background:var(--data-1);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Assembly Row</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Car off-peak (45.6 mi)</span><span class="bar-val">53 min</span></div><div class="bar-fill" style="width:43%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">OL → North Stn 11m + CR 71m + drive 27m</span><span class="bar-val">109 min</span></div><div class="bar-fill" style="width:89%; background:var(--data-1);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Union Square</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Car off-peak (46.8 mi)</span><span class="bar-val">59 min</span></div><div class="bar-fill" style="width:48%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">GL D → North Stn 15m + CR 71m + drive 27m</span><span class="bar-val">113 min</span></div><div class="bar-fill" style="width:92%; background:var(--data-1);"></div></div>
+          </div>
+        </div>
+        <div class="group-block">
+          <div class="group-label">Davis Square</div>
+          <div class="bars">
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">Car off-peak (46.1 mi)</span><span class="bar-val">57 min</span></div><div class="bar-fill" style="width:46%; background:var(--data-3);"></div></div>
+            <div class="bar-item"><div class="bar-head"><span class="bar-name">RL → GL → North Stn 25m + CR 71m + drive 27m</span><span class="bar-val">123 min</span></div><div class="bar-fill" style="width:100%; background:var(--data-1);"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Scale max: 123 min. Weekday afternoon driving from Somerville can reach 69–74 min in traffic.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>How the four stops compare</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr><th>Stop</th><th>22-yr-old vibe</th><th>Key trade-off</th><th>Best edge</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Malden Center</td><td>Practical, quieter downtown, growing food scene</td><td>Less nightlife energy than Somerville</td><td>Budget-friendly + direct Haverhill Line train home</td></tr>
+          <tr><td>Assembly Row</td><td>Modern waterfront, polished new apartments</td><td>Corporate feel, pricier rent</td><td>Direct I-93 access + 27 min reverse commute to Rt 128</td></tr>
+          <tr><td>Union Square</td><td>Creative, indie cafes, Bow Market courtyard</td><td>Green Line transfers add time to DTX</td><td>Strongest food/arts character + fast bus to Kendall</td></tr>
+          <tr><td>Davis Square</td><td>Classic lively post-grad square, bars &amp; bike path</td><td>Oldest housing stock, tightest parking</td><td>Direct Red Line to both Kendall/MIT &amp; Downtown</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Day-trip checklist</h2>
+    <div class="callout" style="margin-bottom:12px;">
+      <span class="callout-title">Green Line branch check at North Station</span>
+      <span>Union Square trains run on the <strong>Green Line D branch</strong> (not E, which goes to Medford/Tufts). Check the overhead destination sign for &ldquo;Union Square&rdquo; before boarding.</span>
+    </div>
+    <ul class="check">
+      <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><span class="check-title">Install MBTA mTicket &amp; MBTA Go</span><span class="check-sub">Buy Zone 7 round-trip ($11.00 each way weekdays) or the $10.00 unlimited Weekend Pass on mTicket to skip the $3 onboard fee. Track live trains in MBTA Go.</span></div></li>
+      <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><span class="check-title">Pay parking with PayByPhone code 4235</span><span class="check-sub">1 Washington Ave, Haverhill ($2/day, Mon–Sun). Pay within 30 min of parking to avoid a $1 invoice surcharge. <strong>No overnight parking.</strong></span></div></li>
+      <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><span class="check-title">Use contactless tap or $11 1-Day Pass for the T</span><span class="check-sub">Subway is $2.40/ride. You&rsquo;ll take 3–4 subway hops, so tapping the same card/phone ($7.20–$9.60, with 2-hour transfer pilot) can beat a $11 Day Pass.</span></div></li>
+      <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><span class="check-title">Check weekend busing &amp; alerts</span><span class="check-sub">If traveling Sat/Sun, verify <a href="https://www.mbta.com/schedules/CR-Haverhill/timetable" target="_blank" rel="noopener noreferrer">Haverhill Line alerts</a> the morning of departure—shuttle buses periodically replace rail between Haverhill and Malden Center.</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.mbta.com/schedules/CR-Haverhill/timetable" target="_blank" rel="noopener noreferrer">MBTA Haverhill Line Timetable (Winter schedule valid through April 3, 2027)</a></li>
+      <li><a href="https://www.mbta.com/fares/10-commuter-rail-weekend-and-holiday-passes" target="_blank" rel="noopener noreferrer">MBTA $10 Commuter Rail Weekend and Holiday Passes</a></li>
+      <li><a href="https://www.mbta.com/fares/commuter-rail-fares/zones" target="_blank" rel="noopener noreferrer">MBTA Commuter Rail Fare Zones</a></li>
+      <li><a href="https://www.mbta.com/stops/place-WR-0329" target="_blank" rel="noopener noreferrer">MBTA Haverhill Station Parking &amp; PayByPhone 4235</a></li>
+      <li><a href="https://www.mbta.com/schedules/Green-D" target="_blank" rel="noopener noreferrer">MBTA Green Line D Branch (Union Square)</a></li>
+      <li><a href="https://www.bowmarketsomerville.com/hours" target="_blank" rel="noopener noreferrer">Bow Market Somerville Hours</a></li>
+      <li>Google Maps live driving &amp; transit route durations (queried Dec 29, 2026 for Jan 3 &amp; Jan 5, 2027 departures).</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

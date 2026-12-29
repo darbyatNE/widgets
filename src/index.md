@@ -24,6 +24,10 @@ toc: false
     <h2>TapIt — Reaction Game</h2>
     <p>Five fast rounds of color-coded reflexes. Green targets add points, look-alike olive targets take them away, and targets vanish faster each round.</p>
   </a>
+  <a class="card widget" href="./rail-loop">
+    <h2>Near-Boston Rail Loop</h2>
+    <p>A father and son day-trip guide: park once at Haverhill and explore Malden Center, Assembly Row, Union Square and Davis Square by MBTA rail, with a schedule, route map and commute comparisons.</p>
+  </a>
 </div>
 
 <style>

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "observable preview",
-    "build": "observable build",
+    "build": "observable build && cp -r static/. dist/",
     "clean": "rimraf src/.observablehq/cache dist",
     "test": "node --test"
   },
